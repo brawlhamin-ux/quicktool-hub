@@ -82,7 +82,7 @@ button{font-family:inherit;font-size:inherit;color:inherit}
 
 /* ---------- sections ---------- */
 main{padding:18px 0 40px}
-.section{display:none;animation:fade .22s ease}
+.section{display:none;animation:fade .22s ease;scroll-margin-top:96px}
 .section.active{display:block}
 @keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
 .hero{margin:2px 0 16px}
@@ -1551,7 +1551,14 @@ footer .dot{margin:0 6px;opacity:.5}
       img.classList.remove('hidden');
       img.dataset.ready = '1';
     });
-    if (fresh) toast('결과가 나왔어요!');
+    if (fresh) {
+      toast('결과가 나왔어요!');
+      try {
+        var sec = $('#sec-test');
+        var top = sec.getBoundingClientRect().top + window.pageYOffset - 92;
+        window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
+      } catch (e) { window.scrollTo(0, 0); }
+    }
   }
 
   function wrapLines(ctx, text, maxWidth) {
